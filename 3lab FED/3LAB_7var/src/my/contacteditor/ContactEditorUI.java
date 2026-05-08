@@ -14,7 +14,7 @@ import java.util.LinkedList;
  */
 public class ContactEditorUI extends javax.swing.JFrame {
                                     
- LinkedList <RecIntegral> arrInteg = new LinkedList<>();
+ LinkedList <RecIntegral> LinkedInteg = new LinkedList<>();
     public ContactEditorUI() {
         initComponents();                       
     }
@@ -41,6 +41,8 @@ public class ContactEditorUI extends javax.swing.JFrame {
         jScrollPane2 = new javax.swing.JScrollPane();
         jTable1 = new javax.swing.JTable();
         jLabel4 = new javax.swing.JLabel();
+        jButtonAdd1 = new javax.swing.JButton();
+        jButtonAdd2 = new javax.swing.JButton();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         setBackground(new java.awt.Color(255, 102, 102));
@@ -97,6 +99,24 @@ public class ContactEditorUI extends javax.swing.JFrame {
         jLabel4.setFont(new java.awt.Font("Tahoma", 0, 14)); // NOI18N
         jLabel4.setText("1/ln(x)");
 
+        jButtonAdd1.setBackground(new java.awt.Color(102, 102, 102));
+        jButtonAdd1.setForeground(new java.awt.Color(255, 255, 255));
+        jButtonAdd1.setText("Clear");
+        jButtonAdd1.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                jButtonAdd1ActionPerformed(evt);
+            }
+        });
+
+        jButtonAdd2.setBackground(new java.awt.Color(102, 102, 102));
+        jButtonAdd2.setForeground(new java.awt.Color(255, 255, 255));
+        jButtonAdd2.setText("Fill");
+        jButtonAdd2.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                jButtonAdd2ActionPerformed(evt);
+            }
+        });
+
         javax.swing.GroupLayout jPanel1Layout = new javax.swing.GroupLayout(jPanel1);
         jPanel1.setLayout(jPanel1Layout);
         jPanel1Layout.setHorizontalGroup(
@@ -122,10 +142,16 @@ public class ContactEditorUI extends javax.swing.JFrame {
                             .addComponent(jLabel2, javax.swing.GroupLayout.Alignment.LEADING))
                         .addGap(18, 18, 18)
                         .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                            .addComponent(jButtonDelete, javax.swing.GroupLayout.PREFERRED_SIZE, 69, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addGroup(jPanel1Layout.createSequentialGroup()
+                                .addComponent(jButtonDelete, javax.swing.GroupLayout.PREFERRED_SIZE, 69, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addGap(18, 18, 18)
+                                .addComponent(jButtonAdd2, javax.swing.GroupLayout.PREFERRED_SIZE, 69, javax.swing.GroupLayout.PREFERRED_SIZE))
                             .addComponent(jButtonResult)
-                            .addComponent(jButtonAdd, javax.swing.GroupLayout.PREFERRED_SIZE, 69, javax.swing.GroupLayout.PREFERRED_SIZE))
-                        .addContainerGap(507, Short.MAX_VALUE))))
+                            .addGroup(jPanel1Layout.createSequentialGroup()
+                                .addComponent(jButtonAdd, javax.swing.GroupLayout.PREFERRED_SIZE, 69, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addGap(18, 18, 18)
+                                .addComponent(jButtonAdd1, javax.swing.GroupLayout.PREFERRED_SIZE, 69, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                        .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))))
         );
         jPanel1Layout.setVerticalGroup(
             jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -137,13 +163,15 @@ public class ContactEditorUI extends javax.swing.JFrame {
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(jTextFieldLowerLimit, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(jButtonAdd))
+                    .addComponent(jButtonAdd)
+                    .addComponent(jButtonAdd1))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addComponent(jLabel2)
                 .addGap(2, 2, 2)
                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(jTextFieldUpperLimit, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(jButtonDelete))
+                    .addComponent(jButtonDelete)
+                    .addComponent(jButtonAdd2))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addComponent(jLabel3)
                 .addGap(4, 4, 4)
@@ -159,10 +187,9 @@ public class ContactEditorUI extends javax.swing.JFrame {
         getContentPane().setLayout(layout);
         layout.setHorizontalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
-                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+            .addGroup(layout.createSequentialGroup()
                 .addComponent(jPanel1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addContainerGap())
+                .addGap(0, 12, Short.MAX_VALUE))
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -176,67 +203,103 @@ public class ContactEditorUI extends javax.swing.JFrame {
     }// </editor-fold>//GEN-END:initComponents
 
     private void jButtonAddActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButtonAddActionPerformed
-        // TODO add your handling code here:
-        double LowerLimit = 0.1;
-        double UpperLimit = 1;
-        double Range = 0.1;
-        
-        LowerLimit = Double.parseDouble(jTextFieldLowerLimit.getText());
-        UpperLimit = Double.parseDouble(jTextFieldUpperLimit.getText());
-        Range = Double.parseDouble(jTextFieldRange.getText()); 
-        
-         DefaultTableModel tModel = (DefaultTableModel) jTable1.getModel();
-        
-        tModel.addRow(new Object[] {LowerLimit, UpperLimit, Range});
-        
-        arrInteg.add(new RecIntegral (LowerLimit, UpperLimit, Range));
-        
+        try {
+        double LowerLimit = Double.parseDouble(jTextFieldLowerLimit.getText());
+        double UpperLimit = Double.parseDouble(jTextFieldUpperLimit.getText());
+        double Range = Double.parseDouble(jTextFieldRange.getText());
+
+        RecIntegral rec = new RecIntegral(LowerLimit, UpperLimit, Range);
+
+        LinkedInteg.add(rec);
+
+        DefaultTableModel tModel = (DefaultTableModel) jTable1.getModel();
+        tModel.addRow(new Object[] {
+            rec.getLowerLimit(),
+            rec.getUpperLimit(),
+            rec.getRange()
+        });
+
+        // очистка полей
         jTextFieldLowerLimit.setText("");
         jTextFieldUpperLimit.setText("");
         jTextFieldRange.setText("");
+
+    } catch (NumberFormatException e) {
+        JOptionPane.showMessageDialog(null, "Введите корректные числовые значения!");
+    } catch (InvalidRangeException e) {
+        JOptionPane.showMessageDialog(null, e.getMessage());
+    }
+
     }//GEN-LAST:event_jButtonAddActionPerformed
 
     private void jButtonDeleteActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButtonDeleteActionPerformed
-        // TODO add your handling code here:
-        DefaultTableModel tModel = (DefaultTableModel) jTable1.getModel();
+      DefaultTableModel tModel = (DefaultTableModel) jTable1.getModel();
         
         int rowNum = jTable1.getSelectedRow();
         
         if (rowNum == -1){
             JOptionPane.showMessageDialog(null, "Выберите строку");
         }else{
-           
             tModel.removeRow(rowNum);
-            arrInteg.remove(rowNum);
+            LinkedInteg.remove(rowNum);
+            //arrInteg.remove(rowNum);
         }
+        
     }//GEN-LAST:event_jButtonDeleteActionPerformed
 
     private void jButtonResultActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButtonResultActionPerformed
-        // TODO add your handling code here:
-         double LowerLimit = 0.1;
-        double UpperLimit = 1;
-        double Range = 0.1;
-        double Result = 0;
-        
         DefaultTableModel tModel = (DefaultTableModel) jTable1.getModel();
-        
-         int rowNum = jTable1.getSelectedRow();
-         
-         if (rowNum == -1){
-            JOptionPane.showMessageDialog(null, "Выберите строку");
-        }else{
-            LowerLimit = Double.parseDouble(tModel.getValueAt(rowNum, 0).toString());
-            UpperLimit = Double.parseDouble(tModel.getValueAt(rowNum, 1).toString());
-            Range = Double.parseDouble(tModel.getValueAt(rowNum, 2).toString());
-            
-            Result = CalcIntegral(LowerLimit, UpperLimit, Range);
-            arrInteg.get(rowNum).setResult(Result);
-            tModel.setValueAt(Result, rowNum, 3);
-         
-         
-         
-         }
+    int rowNum = jTable1.getSelectedRow();
+
+    if (rowNum == -1) {
+        JOptionPane.showMessageDialog(null, "Выберите строку");
+        return;
+    }
+
+    try {
+        double LowerLimit = Double.parseDouble(tModel.getValueAt(rowNum, 0).toString());
+        double UpperLimit = Double.parseDouble(tModel.getValueAt(rowNum, 1).toString());
+        double Range = Double.parseDouble(tModel.getValueAt(rowNum, 2).toString());
+
+        RecIntegral rec = new RecIntegral(LowerLimit, UpperLimit, Range);
+
+        double Result = rec.CalcIntegral(
+                rec.getLowerLimit(),
+                rec.getUpperLimit(),
+                rec.getRange()
+        );
+
+        rec.setResult(Result);
+
+        tModel.setValueAt(Result, rowNum, 3);
+        LinkedInteg.set(rowNum, rec);
+
+    } catch (NumberFormatException e) {
+        JOptionPane.showMessageDialog(null, "Ошибка: в таблице некорректные данные!");
+    } catch (InvalidRangeException e) {
+        JOptionPane.showMessageDialog(null, e.getMessage());
+    }
     }//GEN-LAST:event_jButtonResultActionPerformed
+
+    private void jButtonAdd1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButtonAdd1ActionPerformed
+        DefaultTableModel tModel = (DefaultTableModel) jTable1.getModel();
+        tModel.setNumRows(0);
+    }//GEN-LAST:event_jButtonAdd1ActionPerformed
+
+    private void jButtonAdd2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButtonAdd2ActionPerformed
+        DefaultTableModel tModel = (DefaultTableModel) jTable1.getModel();
+    
+    tModel.setNumRows(0);
+
+    for (RecIntegral item : LinkedInteg) {
+        tModel.addRow(new Object[]{
+            item.getLowerLimit(),
+            item.getUpperLimit(),
+            item.getRange(),
+            item.getResult()
+        });
+    }
+    }//GEN-LAST:event_jButtonAdd2ActionPerformed
 
     /**
      * @param args the command line arguments
@@ -281,22 +344,22 @@ public class ContactEditorUI extends javax.swing.JFrame {
         double x1 = start;
         double x2 = start + h;
 
-        // защита от 0 и отрицательных значений
+        
         if (x1 <= 0 || x2 <= 0) {
             throw new IllegalArgumentException("x должен быть > 0");
         }
 
-        // ЕСЛИ пересекаем 1 — делим шаг пополам (ВАЖНО)
+        
         if ((x1 < 1 && x2 > 1)) {
             double mid = 1.0;
 
             double f1 = 1.0 / Math.log(x1);
-            double fm = 1.0 / Math.log(mid - 1e-10); // обход разрыва слева
+            double fm = 1.0 / Math.log(mid - 1e-10); 
 
             double h1 = mid - x1;
             sumS += h1 * (f1 + fm) / 2.0;
 
-            double fm2 = 1.0 / Math.log(mid + 1e-10); // обход справа
+            double fm2 = 1.0 / Math.log(mid + 1e-10); 
             double f2 = 1.0 / Math.log(x2);
 
             double h2 = x2 - mid;
@@ -317,6 +380,8 @@ public class ContactEditorUI extends javax.swing.JFrame {
 }
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton jButtonAdd;
+    private javax.swing.JButton jButtonAdd1;
+    private javax.swing.JButton jButtonAdd2;
     private javax.swing.JButton jButtonDelete;
     private javax.swing.JButton jButtonResult;
     private javax.swing.JLabel jLabel1;
